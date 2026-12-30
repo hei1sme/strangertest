@@ -6,7 +6,7 @@ import pytest
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import roc_auc_score
 
-from strangertest import Settings, check
+from strangertest import Settings, check, report
 from strangertest.metrics import GroupBootstrap, auc
 
 FAST = Settings(draws=200)
@@ -110,6 +110,16 @@ def test_pipeline_scaled_on_all_rows():
         return fit_predict(d, a, b, ((X - X.mean()) / X.std()).to_numpy())
 
     assert codes(run(table(), leaky, required=0.7)) == {"test_rows_used"}
+
+
+def test_use_of_test_rows_is_found_without_a_split():
+    def leaky(d, a, b):
+        X = d[list("abcdef")]
+        return fit_predict(d, a, b, ((X - X.mean()) / X.std()).to_numpy())
+
+    r = check(leaky, table().drop(columns="split"), "y", "device", required=0.7, settings=FAST)
+    assert codes(r) == {"test_rows_used"} and r.own == {}
+    assert "not checked" in report.html(r)
 
 
 def test_model_fitted_before():

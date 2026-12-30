@@ -44,6 +44,9 @@ and random forest on every task.
 | Clean pipelines in the final test | {{faults.final_clean.k}} of {{faults.final_clean.n}} | {{faults.final_clean.low|.0%}} to {{faults.final_clean.high|.0%}} |
 | … on the final dataset | {{faults.har_clean.k}} of {{faults.har_clean.n}} | {{faults.har_clean.low|.0%}} to {{faults.har_clean.high|.0%}} |
 
+No false alarm in {{faults.final_clean.tasks}} tasks still allows for up to {{faults.final_clean.task_bound|.0%}} of new tasks having one (exact 95% bound, tasks taken as
+independent). The resampling interval above cannot show this, because it has nothing to resample.
+
 False findings by type, development and final together: {{t.false_codes}}.
 
 In the final test, {{faults.final_faults.accepted}} of {{faults.final_faults.n}} faulty pipelines were **accepted**.
@@ -53,4 +56,36 @@ In the final test, {{faults.final_faults.accepted}} of {{faults.final_faults.n}}
 {{t.verdicts}}
 
 A clean pipeline can still be rejected: the requirement was an AUC of 0.90 on unseen groups, and several honest models do
-not reach it. That is not a false alarm.
+not reach it. That is not a false alarm. The {{worse_than_simple}} clean pipelines with "fix first" had no leakage finding; they were clearly worse
+than logistic regression.
+
+## 4. Why faults were missed
+
+- `revealing_feature` needs a column that stands out: AUC of at least 0.95 alone, and 0.05 more than the next column. On the phone
+  data several honest columns reach 0.93 to 0.998 for four of the six tasks, so neither a label copy nor a late measurement stands out.
+  The measurement with noise of 0.4 also lies close to the 0.95 limit itself. A lower limit would find more and accuse
+  honest columns more often; we did not tune it on these results.
+- A label split over two columns is invisible to a test of single columns. {{case.label_in_sum.k}} of {{case.label_in_sum.n}} were found, as
+  expected in the protocol.
+- `familiar_rows` compares the distance from test rows to training rows with the usual distance between groups. For renamed groups the
+  ratio was 0.23 (gas) and 0.47 (mice), but 0.94 for the phone data, where a person's rows are no closer than anyone else's.
+- `test_labels_used` compares predictions. If the choice made on test labels happens to be the same with other labels, nothing moves.
+- `test_rows_used` cannot see a scaler that is fitted on all rows but followed by a forest whose splits do not change. That leak
+  does no harm to this score, but it is still there.
+
+## 5. Limits
+
+- The same author wrote the checks and the faults. Kept faults were kept from tuning, not from the author's mind. Several faults
+  break exactly the property that a check tests, so their high counts say that the check runs, not that real leaks are as easy.
+- The phone features were scaled by their authors over the whole dataset before release, and its windows overlap by half. Both could
+  make unseen people look easier than they are. This tool cannot detect either.
+- The mice come from one study, the gas sensors are one device over 36 months, and the phone data comes from one phone model.
+  None of them shows what happens at another site.
+- At most 300 rows per gas batch and 100 per person were used. Models had default settings.
+- The false-alarm load assumes that negatives in real use look like negatives here, and that only their share changes.
+- Passing all checks does not prove that a model is safe to deploy.
+
+## 6. Reproduce
+
+`python study/run.py dev|final|shift-dev|shift-final`, then `python study/summarise.py`. Each result file names the commit that was checked
+out when the run ended. Thresholds were frozen in commit `48a47c1`, before the final test.

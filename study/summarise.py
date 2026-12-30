@@ -192,7 +192,21 @@ def main():
     s, dots = shift()
     f, parts = faults_and_alarms()
     total = {k: sum(v[k] for v in s.values()) for k in ("models", "excellent", "fail", "clear", "pass_clear")}
-    summary = {"shift": s, "total": total, "faults": f}
+    case = {}
+    for r in parts["dev"] + parts["final"]:
+        for key in (r["case"], f"{r['case']}.{r['dataset']}", f"{r['case']}.{r['model']}"):
+            c = case.setdefault(key, {"k": 0, "n": 0})
+            c["k"], c["n"] = c["k"] + caught(r), c["n"] + 1
+    plain = [r for r in parts["dev"] if r["case"] == "plain" and r["dataset"] == "gas"]
+    unsure = {"k": sum(r["verdict"] == "not enough evidence" for r in plain), "n": len(plain)}
+    s = {k: s[k] for k in NAMES if k in s}
+    moved = [v for v in s.values() if v["fail"]]
+    total |= {"moved_fail": sum(v["fail"] for v in moved), "moved_excellent": sum(v["excellent"] for v in moved)}
+    tasks = len({(r["dataset"], r["task"]) for r in parts["final"]})
+    f["final_clean"] |= {"tasks": tasks, "task_bound": 1 - 0.05 ** (1 / tasks)}  # exact bound for zero events
+    minutes = round(json.loads((RES / "final.json").read_text())["minutes"])
+    slower = sum(r["verdict"] == "fix first" and not r["findings"] for r in parts["dev"] + parts["final"] if not is_fault(r))
+    summary = {"final_minutes": minutes, "worse_than_simple": slower, "shift": s, "total": total, "faults": f, "gas_unsure": unsure, "case": case}
     (RES / "summary.json").write_text(json.dumps(summary, indent=1) + "\n")
     t = tables(parts)
     t["shift"] = table(

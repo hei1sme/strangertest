@@ -64,7 +64,7 @@ def main(part, workers=8):
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip()
     OUT.mkdir(exist_ok=True)
     text = ",\n".join(json.dumps(r) for r in rows)
-    (OUT / f"{part}.json").write_text(f'{{"commit": "{commit}", "rows": [\n{text}\n]}}\n')
+    (OUT / f"{part}.json").write_text(f'{{"commit": "{commit}", "minutes": {(time.time() - start) / 60:.1f}, "rows": [\n{text}\n]}}\n')
     if scores:
         import pandas as pd
         pd.concat(scores, names=["run", "i"]).reset_index("run").to_csv(

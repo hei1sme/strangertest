@@ -210,7 +210,8 @@ def check(pipeline, data, target, group, *, split=None, required=0.9, ordered=Fa
 
     pipeline: a scikit-learn estimator, or a function (data, train, test) -> scores for the test rows.
     data: one row per item, with the target (0/1) and the group column.
-    split: column with "train" and "test", the split behind the reported score. Without it, half of check 1 is skipped.
+    split: column with "train" and "test", the split behind the reported score.
+        Without it, copies and shared groups are not checked.
     max_false_alarms: limit per 1,000 items at `base_rate`. trusted: columns confirmed to be known before the outcome.
     """
     s = settings or Settings()
@@ -245,13 +246,15 @@ def check(pipeline, data, target, group, *, split=None, required=0.9, ordered=Fa
         _split_checks(X, y, groups, train, test, s, add, evidence)
         own, own_scores = _rerun_checks(run, y, train, test, s, add, evidence)
     else:
-        notes.append("No split was given, so copies, shared groups and use of test data were not checked.")
+        notes.append("No split was given, so copies and shared groups were not checked.")
 
     folds = group_folds(y, groups, ordered, s.folds)
     if not folds:
         reason = "There are not enough groups to hold any out."
         return Result(FIX if findings else UNSURE, [f.title for f in findings] or [reason], findings, notes + [reason],
                       required, own, evidence=evidence)
+    if not split:
+        _rerun_checks(run, y, *folds[-1], s, add, evidence)
     tested = np.concatenate([b for _, b in folds])
     weight = 1.0 / pd.Series(groups).map(pd.Series(groups).value_counts()).to_numpy()
     usable = X.drop(columns=list(trusted))

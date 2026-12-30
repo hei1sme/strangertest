@@ -11,7 +11,7 @@ CHECKS = {
     "test_rows_used": "Predictions depend on other test rows",
     "ignores_training": "Pipeline ignores the training data",
 }
-NEEDS_SPLIT = set(CHECKS) - {"revealing_feature"}
+NEEDS_SPLIT = {"group_overlap", "duplicates", "familiar_rows"}
 MEANING = {
     "accept": "The checks found nothing wrong, and the model meets the requirement on groups it had not seen.",
     "fix first": "Something must be repaired or explained before the score can be trusted.",

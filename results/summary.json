@@ -1,0 +1,606 @@
+{
+ "final_minutes": 21,
+ "worse_than_simple": 3,
+ "shift": {
+  "mice": {
+   "models": 15,
+   "excellent": 13,
+   "fail": 8,
+   "clear": 5,
+   "pass_clear": 5,
+   "own": 0.9950960061689325,
+   "unseen": 0.8745060525432055,
+   "change": -0.12058995362572712,
+   "low": -0.15411928454682686,
+   "high": -0.08994523686590362,
+   "groups": 72,
+   "fa_own": 7.557251908396946,
+   "fa_unseen": 189.31578947368422,
+   "worst": [
+    0.7134176126590986,
+    0.9991808443604285,
+    "treatment",
+    "neighbours"
+   ]
+  },
+  "gas": {
+   "models": 30,
+   "excellent": 24,
+   "fail": 9,
+   "clear": 0,
+   "pass_clear": 10,
+   "own": 0.9951020949684907,
+   "unseen": 0.9118261001965751,
+   "change": -0.08327599477191576,
+   "low": -0.12831787404990588,
+   "high": -0.04099246182749601,
+   "groups": 8,
+   "fa_own": 2.715709051008866,
+   "fa_unseen": 23.914206617439397,
+   "worst": [
+    0.7442802851337661,
+    0.9939748360800993,
+    "toluene",
+    "boosting"
+   ]
+  },
+  "har": {
+   "models": 30,
+   "excellent": 24,
+   "fail": 0,
+   "clear": 0,
+   "pass_clear": 24,
+   "own": 0.995362214323461,
+   "unseen": 0.9870974931476532,
+   "change": -0.008264721175807765,
+   "low": -0.013546714292395817,
+   "high": -0.004024709771979368,
+   "groups": 30,
+   "fa_own": 6.0703125,
+   "fa_unseen": 16.20420888542479,
+   "worst": [
+    0.9617168703533602,
+    0.9992877583465819,
+    "walking",
+    "neighbours"
+   ]
+  }
+ },
+ "total": {
+  "models": 75,
+  "excellent": 61,
+  "fail": 17,
+  "clear": 5,
+  "pass_clear": 39,
+  "moved_fail": 17,
+  "moved_excellent": 37
+ },
+ "faults": {
+  "dev_faults": {
+   "k": 83,
+   "n": 90,
+   "low": 0.8886111111111111,
+   "high": 0.9666666666666667,
+   "expected": 83,
+   "accepted": 6,
+   "silent": 6
+  },
+  "dev_clean": {
+   "k": 0,
+   "n": 54,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "final_faults": {
+   "k": 254,
+   "n": 330,
+   "low": 0.7156131628787878,
+   "high": 0.8266666666666667,
+   "expected": 254,
+   "accepted": 65,
+   "silent": 65
+  },
+  "final_clean": {
+   "k": 0,
+   "n": 126,
+   "low": 0.0,
+   "high": 0.0,
+   "tasks": 15,
+   "task_bound": 0.18103627252208465
+  },
+  "har_faults": {
+   "k": 120,
+   "n": 168,
+   "low": 0.6369047619047619,
+   "high": 0.7916666666666666,
+   "expected": 120,
+   "accepted": 48,
+   "silent": 48
+  },
+  "har_clean": {
+   "k": 0,
+   "n": 72,
+   "low": 0.0,
+   "high": 0.0
+  },
+  "kept_faults": {
+   "k": 205,
+   "n": 270,
+   "low": 0.6962962962962963,
+   "high": 0.8222222222222222,
+   "expected": 205,
+   "accepted": 54,
+   "silent": 54
+  }
+ },
+ "gas_unsure": {
+  "k": 16,
+  "n": 30
+ },
+ "case": {
+  "exact_duplicates": {
+   "k": 30,
+   "n": 30
+  },
+  "exact_duplicates.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "exact_duplicates.forest": {
+   "k": 15,
+   "n": 15
+  },
+  "exact_duplicates.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "label_copy": {
+   "k": 20,
+   "n": 30
+  },
+  "label_copy.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "label_copy.forest": {
+   "k": 10,
+   "n": 15
+  },
+  "label_copy.logistic": {
+   "k": 10,
+   "n": 15
+  },
+  "plain": {
+   "k": 0,
+   "n": 75
+  },
+  "plain.gas": {
+   "k": 0,
+   "n": 30
+  },
+  "plain.bayes": {
+   "k": 0,
+   "n": 15
+  },
+  "plain.boosting": {
+   "k": 0,
+   "n": 15
+  },
+  "plain.forest": {
+   "k": 0,
+   "n": 15
+  },
+  "plain.logistic": {
+   "k": 0,
+   "n": 15
+  },
+  "plain.neighbours": {
+   "k": 0,
+   "n": 15
+  },
+  "random_row_split": {
+   "k": 30,
+   "n": 30
+  },
+  "random_row_split.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "random_row_split.forest": {
+   "k": 15,
+   "n": 15
+  },
+  "random_row_split.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "scaler_on_all_rows": {
+   "k": 22,
+   "n": 30
+  },
+  "scaler_on_all_rows.gas": {
+   "k": 7,
+   "n": 12
+  },
+  "scaler_on_all_rows.forest": {
+   "k": 7,
+   "n": 15
+  },
+  "scaler_on_all_rows.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "selection_on_all_labels": {
+   "k": 30,
+   "n": 30
+  },
+  "selection_on_all_labels.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "selection_on_all_labels.forest": {
+   "k": 15,
+   "n": 15
+  },
+  "selection_on_all_labels.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "unseeded_forest": {
+   "k": 0,
+   "n": 15
+  },
+  "unseeded_forest.gas": {
+   "k": 0,
+   "n": 6
+  },
+  "unseeded_forest.forest": {
+   "k": 0,
+   "n": 15
+  },
+  "exact_duplicates.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "label_copy.mice": {
+   "k": 4,
+   "n": 6
+  },
+  "plain.mice": {
+   "k": 0,
+   "n": 15
+  },
+  "random_row_split.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "scaler_on_all_rows.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "selection_on_all_labels.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "unseeded_forest.mice": {
+   "k": 0,
+   "n": 3
+  },
+  "choice_on_test_labels": {
+   "k": 29,
+   "n": 30
+  },
+  "choice_on_test_labels.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "choice_on_test_labels.forest": {
+   "k": 14,
+   "n": 15
+  },
+  "choice_on_test_labels.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "clean_oversampling": {
+   "k": 0,
+   "n": 30
+  },
+  "clean_oversampling.gas": {
+   "k": 0,
+   "n": 12
+  },
+  "clean_oversampling.forest": {
+   "k": 0,
+   "n": 15
+  },
+  "clean_oversampling.logistic": {
+   "k": 0,
+   "n": 15
+  },
+  "clean_selection": {
+   "k": 0,
+   "n": 30
+  },
+  "clean_selection.gas": {
+   "k": 0,
+   "n": 12
+  },
+  "clean_selection.forest": {
+   "k": 0,
+   "n": 15
+  },
+  "clean_selection.logistic": {
+   "k": 0,
+   "n": 15
+  },
+  "clean_target_encoding": {
+   "k": 0,
+   "n": 30
+  },
+  "clean_target_encoding.gas": {
+   "k": 0,
+   "n": 12
+  },
+  "clean_target_encoding.forest": {
+   "k": 0,
+   "n": 15
+  },
+  "clean_target_encoding.logistic": {
+   "k": 0,
+   "n": 15
+  },
+  "fitted_before": {
+   "k": 30,
+   "n": 30
+  },
+  "fitted_before.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "fitted_before.forest": {
+   "k": 15,
+   "n": 15
+  },
+  "fitted_before.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "label_in_sum": {
+   "k": 0,
+   "n": 30
+  },
+  "label_in_sum.gas": {
+   "k": 0,
+   "n": 12
+  },
+  "label_in_sum.forest": {
+   "k": 0,
+   "n": 15
+  },
+  "label_in_sum.logistic": {
+   "k": 0,
+   "n": 15
+  },
+  "late_measurement": {
+   "k": 14,
+   "n": 30
+  },
+  "late_measurement.gas": {
+   "k": 6,
+   "n": 12
+  },
+  "late_measurement.forest": {
+   "k": 7,
+   "n": 15
+  },
+  "late_measurement.logistic": {
+   "k": 7,
+   "n": 15
+  },
+  "near_duplicates": {
+   "k": 30,
+   "n": 30
+  },
+  "near_duplicates.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "near_duplicates.forest": {
+   "k": 15,
+   "n": 15
+  },
+  "near_duplicates.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "oversampling_before_split": {
+   "k": 30,
+   "n": 30
+  },
+  "oversampling_before_split.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "oversampling_before_split.forest": {
+   "k": 15,
+   "n": 15
+  },
+  "oversampling_before_split.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "renamed_groups": {
+   "k": 18,
+   "n": 30
+  },
+  "renamed_groups.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "renamed_groups.forest": {
+   "k": 9,
+   "n": 15
+  },
+  "renamed_groups.logistic": {
+   "k": 9,
+   "n": 15
+  },
+  "row_number": {
+   "k": 24,
+   "n": 30
+  },
+  "row_number.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "row_number.forest": {
+   "k": 12,
+   "n": 15
+  },
+  "row_number.logistic": {
+   "k": 12,
+   "n": 15
+  },
+  "target_encoding_all_labels": {
+   "k": 30,
+   "n": 30
+  },
+  "target_encoding_all_labels.gas": {
+   "k": 12,
+   "n": 12
+  },
+  "target_encoding_all_labels.forest": {
+   "k": 15,
+   "n": 15
+  },
+  "target_encoding_all_labels.logistic": {
+   "k": 15,
+   "n": 15
+  },
+  "choice_on_test_labels.har": {
+   "k": 11,
+   "n": 12
+  },
+  "clean_oversampling.har": {
+   "k": 0,
+   "n": 12
+  },
+  "clean_selection.har": {
+   "k": 0,
+   "n": 12
+  },
+  "clean_target_encoding.har": {
+   "k": 0,
+   "n": 12
+  },
+  "exact_duplicates.har": {
+   "k": 12,
+   "n": 12
+  },
+  "fitted_before.har": {
+   "k": 12,
+   "n": 12
+  },
+  "label_copy.har": {
+   "k": 4,
+   "n": 12
+  },
+  "label_in_sum.har": {
+   "k": 0,
+   "n": 12
+  },
+  "late_measurement.har": {
+   "k": 4,
+   "n": 12
+  },
+  "near_duplicates.har": {
+   "k": 12,
+   "n": 12
+  },
+  "oversampling_before_split.har": {
+   "k": 12,
+   "n": 12
+  },
+  "plain.har": {
+   "k": 0,
+   "n": 30
+  },
+  "random_row_split.har": {
+   "k": 12,
+   "n": 12
+  },
+  "renamed_groups.har": {
+   "k": 0,
+   "n": 12
+  },
+  "row_number.har": {
+   "k": 8,
+   "n": 12
+  },
+  "scaler_on_all_rows.har": {
+   "k": 9,
+   "n": 12
+  },
+  "selection_on_all_labels.har": {
+   "k": 12,
+   "n": 12
+  },
+  "target_encoding_all_labels.har": {
+   "k": 12,
+   "n": 12
+  },
+  "unseeded_forest.har": {
+   "k": 0,
+   "n": 6
+  },
+  "choice_on_test_labels.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "clean_oversampling.mice": {
+   "k": 0,
+   "n": 6
+  },
+  "clean_selection.mice": {
+   "k": 0,
+   "n": 6
+  },
+  "clean_target_encoding.mice": {
+   "k": 0,
+   "n": 6
+  },
+  "fitted_before.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "label_in_sum.mice": {
+   "k": 0,
+   "n": 6
+  },
+  "late_measurement.mice": {
+   "k": 4,
+   "n": 6
+  },
+  "near_duplicates.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "oversampling_before_split.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "renamed_groups.mice": {
+   "k": 6,
+   "n": 6
+  },
+  "row_number.mice": {
+   "k": 4,
+   "n": 6
+  },
+  "target_encoding_all_labels.mice": {
+   "k": 6,
+   "n": 6
+  }
+ }
+}

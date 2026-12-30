@@ -100,4 +100,7 @@ Planted faults are cleaner and easier than real ones. We expect to miss the labe
 
 ## Changes after this version
 
-None yet.
+1. *After the first development run, before the final test:* the ratio for `familiar_rows` went from 0.8 to 0.6. At 0.8 every
+   clean gas pipeline was flagged (ratio 0.798); split groups had ratios of 0.23 to 0.47. No other threshold moved.
+2. *While the final test was running, before its results were seen:* if no split is given, the re-run checks now use one of the
+   held-out folds. Every pipeline in the study has a split, so no result depends on this.
