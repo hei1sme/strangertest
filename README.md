@@ -144,7 +144,7 @@ Data, all CC BY 4.0: [Mice Protein Expression](https://doi.org/10.24432/C50S3Z) 
 
 Existing tools cover other parts: [LeakageDetector](https://arxiv.org/abs/2503.14723) and
 [leaklens](https://github.com/Prajwal18py/leaklens) read code for leaks,
-[Deepchecks](https://github.com/deepchecks/deepchecks) and [mlleak](https://github.com/Thirumurugan240/mlleak) inspect data and splits, and
+[Deepchecks](https://github.com/deepchecks/deepchecks) and [mlleak](https://pypi.org/project/mlleak/) inspect data and splits, and
 [Leakly](https://pypi.org/project/Leakly/) runs a permutation test over a whole pipeline.
 Group-aware splits come from [scikit-learn](https://scikit-learn.org). We did not find a tool that re-runs a pipeline under these changes
 and gives one verdict, which does not mean that none exists.
