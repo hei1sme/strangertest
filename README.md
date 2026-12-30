@@ -1,3 +1,5 @@
+![strangertest: 17 of 61 models fell below 0.90 on unseen groups](docs/cover.png)
+
 # strangertest
 
 **The model scores 0.99 on its own test data. What does it score on a device, a person or a month it has never seen?**

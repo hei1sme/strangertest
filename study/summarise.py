@@ -155,8 +155,8 @@ def figure(dots):
     w, h, top, pad = 300, 330, 46, 30
     lo = min(0.5, min(d[4] for d in dots))
     out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w * len(names) + 40} {h + 60}" '
-           'font-family="system-ui,sans-serif" font-size="13"><style>.t{fill:#24292f}.g{stroke:#8b949e}'
-           '@media(prefers-color-scheme:dark){.t{fill:#e6edf3}}</style>']
+           'font-family="Manrope,system-ui,sans-serif" font-size="13" font-weight="500"><style>.t{fill:#152344}.g{stroke:#7E93BC}</style>'
+           '<rect width="100%" height="100%" rx="14" fill="#EDF1F5"/>']
 
     def y(v):
         return top + (h - top - pad) * (1 - (v - lo) / (1 - lo))
@@ -164,10 +164,10 @@ def figure(dots):
     for i, n in enumerate(names):
         a, b = 40 + i * w + 45, 40 + i * w + w - 60
         mine = [d for d in dots if d[0] == n and d[3] >= 0.95]
-        out.append(f'<text class="t" x="{a - 20}" y="20" font-size="15" font-weight="600">{NAMES[n]}</text>'
+        out.append(f'<text class="t" x="{a - 20}" y="20" font-size="15" font-weight="800">{NAMES[n]}</text>'
                    f'<line class="g" x1="{a - 20}" x2="{b + 20}" y1="{y(.9):.1f}" y2="{y(.9):.1f}" stroke-dasharray="4 4"/>')
         for _, _, _, own, new in mine:
-            c = "#d1242f" if new < 0.9 else "#2f81c7"
+            c = "#FF6B5B" if new < 0.9 else "#214CE8"
             out.append(f'<line x1="{a}" x2="{b}" y1="{y(own):.1f}" y2="{y(new):.1f}" stroke="{c}" stroke-width="1.8" '
                        f'opacity=".65"/><circle cx="{b}" cy="{y(new):.1f}" r="3.5" fill="{c}"/>')
         bad = sum(d[4] < 0.9 for d in mine)
