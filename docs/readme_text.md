@@ -140,4 +140,4 @@ Existing tools cover other parts: [LeakageDetector](https://arxiv.org/abs/2503.1
 Group-aware splits come from [scikit-learn](https://scikit-learn.org). We did not find a tool that re-runs a pipeline under these changes
 and gives one verdict, which does not mean that none exists.
 
-Built by Le Nguyen Gia Hung with Claude Code. MIT licence for the code.
+Built by [Le Nguyen Gia Hung](https://heiisme.me) with Claude Code. MIT licence for the code.
