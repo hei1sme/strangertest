@@ -26,7 +26,7 @@ class Settings:
 
     copy_ratio: float = 0.2  # nearest / fifth-nearest training distance below this counts as a copy
     copy_share: float = 0.02  # share of copies above what is normal between groups
-    familiar: float = 0.8  # test-to-train distance over normal distance between groups
+    familiar: float = 0.6  # test-to-train distance over normal distance between groups
     reveal_auc: float = 0.95  # one column alone reaches this AUC on unseen groups
     reveal_gap: float = 0.05  # and the next column is this much worse
     noise_factor: float = 3.0  # re-run differences must exceed ordinary run-to-run noise by this factor
