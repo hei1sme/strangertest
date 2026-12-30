@@ -29,7 +29,7 @@ h2{font-size:20px;margin:36px 0 8px}p{margin:6px 0}.soft{color:var(--soft)}ul{pa
 .verdict{border-left:8px solid var(--v);background:var(--card);padding:18px 22px}.verdict h1{color:var(--v)}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
 td,th{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-weight:600;color:var(--soft);font-size:14px}.n{text-align:right}.bad{color:var(--reject);font-weight:600}
+th{font-weight:600;color:var(--soft);font-size:14px}.n{text-align:right}.r{white-space:nowrap}.bad{color:var(--reject);font-weight:600}
 .ok{color:var(--accept);font-weight:600}.wide{overflow-x:auto}svg{width:100%;height:auto;display:block}
 svg text{fill:var(--ink);font:14px system-ui,sans-serif}svg .s{fill:var(--soft)}details{margin-top:12px}
 """
@@ -87,11 +87,14 @@ def html(r, title="Acceptance test"):
     rows = []
     for code, name in CHECKS.items():
         if code in found:
-            rows.append(f'<tr><td>{name}</td><td class="bad">found</td><td>{escape(found[code].detail)}</td></tr>')
+            rows.append(f'<tr><td>{name}</td><td class="bad r">found</td><td>{escape(found[code].detail)}</td></tr>')
+        elif code == "familiar_rows" and "group_overlap" in found:
+            rows.append(f'<tr><td>{name}</td><td class="soft r">not checked</td><td class="soft">The same groups are on '
+                        "both sides</td></tr>")
         elif code in NEEDS_SPLIT and not r.own:
-            rows.append(f'<tr><td>{name}</td><td class="soft">not checked</td><td class="soft">No split given</td></tr>')
+            rows.append(f'<tr><td>{name}</td><td class="soft r">not checked</td><td class="soft">No split given</td></tr>')
         else:
-            rows.append(f'<tr><td>{name}</td><td class="ok">not found</td><td></td></tr>')
+            rows.append(f'<tr><td>{name}</td><td class="ok r">not found</td><td></td></tr>')
     body = [f'<p class="soft">{escape(title)}</p><div class="verdict" style="--v:var(--{color})">'
             f"<h1>{r.verdict.capitalize()}</h1><p>{MEANING[r.verdict]}</p><ul>"
             + "".join(f"<li>{escape(x)}</li>" for x in r.reasons) + "</ul></div>"]

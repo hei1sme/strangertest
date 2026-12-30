@@ -67,7 +67,7 @@ def shift():
                 "low": float(low), "high": float(high), "groups": mine[0]["unseen"]["groups"],
                 "fa_own": float(np.median([r["alarms"]["own_false_per_1000"] for r in top])),
                 "fa_unseen": float(np.median([r["alarms"]["false_per_1000"] for r in top])),
-                "worst": min(((r["unseen"]["auc"], r["own"]["auc"], r["task"], r["model"]) for r in top)),
+                "worst": min((r["unseen"]["auc"], r["own"]["auc"], r["task"], r["model"]) for r in top),
             }
             dots += [(name, r["model"], r["task"], r["own"]["auc"], r["unseen"]["auc"]) for r in mine]
     return out, dots
